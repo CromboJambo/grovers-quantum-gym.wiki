@@ -37,3 +37,11 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 ## About the Name
 
 It's like Gold's Gym or World's Gym. Not a description of every exercise available — a *brand*. You walk in knowing what kind of place it is: heavy, serious, structured work on fundamental problems.
+
+## References
+
+- [Wikipedia: Quantum computing](https://en.wikipedia.org/wiki/Quantum_computing)
+- [Wikipedia: Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm)
+- [Wikipedia: Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm)
+- [Wikipedia: Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)
+- [Lean 4 documentation](https://leanprover.github.io/lean4/doc/)

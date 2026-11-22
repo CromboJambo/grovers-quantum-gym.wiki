@@ -24,6 +24,11 @@ let reconstructed = reconstruct(&compressed);
 
 KV caches are the dominant memory cost in LLM inference. Positional encodings within those caches exhibit strong temporal correlations that can be exploited for compression without significant quality loss. This station formalizes *when* and *how much* you can compress with provable guarantees.
 
+Related work on KV cache compression:
+- [Infini-Attention](https://arxiv.org/abs/2404.07143) — infinite context via compressed KV cache
+- [H2O: Heavy-Hitter Oracle](https://arxiv.org/abs/2306.14048) — selective KV cache eviction
+- [StreamingLLM](https://arxiv.org/abs/2309.17453) — attention sinks for long-context inference
+
 ## Formalization
 
 See [Lean: KvCacheCompress](Formalization-KvCacheCompress) for the bounded-error proof in Lean 4.
@@ -34,3 +39,9 @@ See [Lean: KvCacheCompress](Formalization-KvCacheCompress) for the bounded-error
 cargo run --release       # runs positional tracing as part of the full session
 cargo test -- positional  # tests for compression, reconstruction, error bounds
 ```
+
+## References
+
+- [Wikipedia: Key–value store](https://en.wikipedia.org/wiki/Key%E2%80%93value_store) — general KV data structures
+- [Wikipedia: Quantization (signal processing)](https://en.wikipedia.org/wiki/Quantization_(signal_processing)) — the math behind bounded-error quantization
+- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — attention mechanism visualization

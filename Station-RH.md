@@ -39,3 +39,11 @@ Context: Levent Alpöge announced a Lean 4 formalization of RH verification on N
 cargo run --example rh_report  # standalone report: known zeros + off-line scan
 cargo test -- riemann          # tests for zeta computation and zero verification
 ```
+
+## References
+
+- [Wikipedia: Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis) — the conjecture and its significance
+- [Wikipedia: Riemann zeta function](https://en.wikipedia.org/wiki/Riemann_zeta_function) — definition, properties, known zeros
+- [Wikipedia: Euler–Maclaurin formula](https://en.wikipedia.org/wiki/Euler%E2%80%93Maclaurin_formula) — the summation method used here
+- [Wikipedia: List of Riemann zeta function zeros](https://en.wikipedia.org/wiki/List_of_Riemann_zeta_function_zeros) — verified zero locations
+- [Bernoulli numbers](https://en.wikipedia.org/wiki/Bernoulli_number) — the correction terms in Euler-Maclaurin

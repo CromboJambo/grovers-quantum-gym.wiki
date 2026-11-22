@@ -26,7 +26,7 @@ assert_eq!(result, marked);
 
 Grover's algorithm is the "workhorse" of quantum speedups for search problems. It's also the basis for understanding amplitude amplification, which appears in collision finding, database search, and many other quantum algorithms.
 
-The √N speedup is optimal — no quantum algorithm can do better for unstructured search (Bennett et al., 1997).
+The √N speedup is optimal — no quantum algorithm can do better for unstructured search ([Bennett et al., 1997](https://arxiv.org/abs/quant-ph/9611025)).
 
 ## Running This Station
 
@@ -34,3 +34,10 @@ The √N speedup is optimal — no quantum algorithm can do better for unstructu
 cargo run --release       # runs Grover as part of the full session
 cargo test -- grover      # 12 tests: oracles, iterations, success probability
 ```
+
+## References
+
+- [Lov K. Grover (1996). "A fast quantum mechanical algorithm for database search"](https://arxiv.org/abs/quant-ph/9605043) — the original paper
+- [Wikipedia: Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm) — overview with worked examples
+- [Wikipedia: Amplitude amplification](https://en.wikipedia.org/wiki/Amplitude_amplification) — the general framework
+- [Scott Aaronson's lecture notes on Grover's algorithm](https://www.scottaaronson.com/qclec/grover.html) — clear pedagogical treatment

@@ -22,3 +22,9 @@ Grover's √N speedup and Shor's polynomial factoring are the two most famous ex
 3. Test boundary conditions that are hard to reason about abstractly
 
 The 29 stations span from pure quantum algorithm simulation to number theory (Riemann zeta) to LLM inference optimization (KV cache compression) — all connected by the theme of *structured search in high-dimensional spaces*.
+
+## References
+
+- [Wikipedia: Quantum computing](https://en.wikipedia.org/wiki/Quantum_computing) — overview
+- [Wikipedia: Quantum simulator](https://en.wikipedia.org/wiki/Quantum_simulator) — what classical simulation means
+- [Scott Aaronson's "Is Quantum Computing Just Believing in Magic?"](http://scottaaronson.com/blog/?p=216) — on the limits of classical simulation

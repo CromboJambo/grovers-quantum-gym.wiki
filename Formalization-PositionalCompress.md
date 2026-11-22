@@ -30,3 +30,9 @@ lake build PositionalCompress
 ## Status
 
 ✅ Complete — all theorems proven, no `sorry` remaining.
+
+## References
+
+- [Lean 4 documentation](https://leanprover.github.io/lean4/doc/) — the proof assistant
+- [Mathlib documentation](https://mathlib4.github.io/mathlib/) — the Lean math library
+- [Wikipedia: Formal verification](https://en.wikipedia.org/wiki/Formal_verification) — why we do this

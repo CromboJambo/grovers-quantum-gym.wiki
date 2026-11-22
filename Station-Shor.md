@@ -33,3 +33,11 @@ The reduction from factoring to order-finding is the key insight: if you can fin
 cargo run --release       # runs Shor as part of the full session
 cargo test -- shor        # tests for order finding, QFT simulation, factoring
 ```
+
+## References
+
+- [Peter W. Shor (1994). "Algorithms for quantum computation: discrete logarithms and factoring"](https://arxiv.org/abs/funcc/9508027) — the original paper
+- [Wikipedia: Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm) — step-by-step with examples
+- [Wikipedia: Quantum Fourier transform](https://en.wikipedia.org/wiki/Quantum_Fourier_transform) — the QFT in detail
+- [Wikipedia: Integer factorization](https://en.wikipedia.org/wiki/Integer_factorization) — classical algorithms for comparison
+- [IBM Quantum: Shor's Algorithm tutorial](https://quantum.ibm.com/learn/tutorial/shors-algorithm) — interactive walkthrough

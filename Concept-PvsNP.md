@@ -20,3 +20,10 @@ How do these stations relate to one of the biggest open problems in computer sci
 ## The Deeper Point
 
 Quantum computers don't make NP-hard problems easy. They make *specific structured problems* easier by exploiting interference and entanglement in ways classical algorithms can't match. The stations here demonstrate that structure: periodicity (Shor), amplitude concentration (Grover), temporal smoothness (KV cache).
+
+## References
+
+- [Wikipedia: P versus NP problem](https://en.wikipedia.org/wiki/P_versus_NP_problem) — the problem itself
+- [Wikipedia: BQP](https://en.wikipedia.org/wiki/Bounded-error_quantum_polynomial_time) — what quantum computers can do efficiently
+- [Wikipedia: Quantum computational supremacy](https://en.wikipedia.org/wiki/Quantum_computational_supremacy) — where quantum beats classical
+- [Clay Mathematics Institute: P vs NP](https://www.claymath.org/millennium-problems/p-vs-np-problem) — the $1M prize problem
