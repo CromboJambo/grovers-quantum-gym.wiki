@@ -29,7 +29,7 @@ lake build PositionalCompress
 
 ## Status
 
-✅ Complete — all theorems proven, no `sorry` remaining.
+🔄 In progress — 10 of 11 lemmas/theorems proven. The main roundtrip theorem (`compress_reconstruct_roundtrip`) has one remaining inductive case (the cons step). All supporting lemmas (anchor selection preserves order, residual reconstruction, etc.) are complete.
 
 ## References
 

@@ -26,8 +26,8 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 
 | Formalization | What It Proves | Status |
 |--------------|---------------|--------|
-| [PositionalCompress](Formalization-PositionalCompress) | Lossless roundtrip for positional compression | ✅ Complete |
-| [KvCacheCompress](Formalization-KvCacheCompress) | Bounded reconstruction error for LLM KV caches | ✅ Complete |
+| [PositionalCompress](Formalization-PositionalCompress) | Lossless roundtrip for positional compression | 🔄 In progress (1 inductive case remaining) |
+| [KvCacheCompress](Formalization-KvCacheCompress) | Bounded reconstruction error for LLM KV caches | ✅ Complete (8 theorems, 0 sorries) |
 
 ## Concepts
 
