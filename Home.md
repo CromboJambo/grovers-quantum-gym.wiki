@@ -6,7 +6,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 
 ```bash
 cargo build --release
-cargo run --release            # full session through all 29 stations
+cargo run --release            # full session through all 31 stations
 cargo test                     # 202 tests
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
@@ -21,6 +21,8 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [Shor Factoring](Station-Shor) | Integer factorization via period-finding | Quantum Fourier Transform |
 | [Positional Tracing](Station-Positional-Tracing) | KV cache positional compression | Bounded-error quantization |
 | [Riemann Hypothesis](Station-RH) | Zeta function on the critical strip | Euler-Maclaurin summation |
+| [Einstein Relativity](Station-Relativity) | Time dilation, proper time, Doppler shift, twin paradox | Spacetime is not absolute |
+| [Rovelli: Relational QM](Station-Rovelli) | Properties as interactions; quantum Zeno; double-slit disturbance | No observer-independent state |
 
 ## Formalizations (Lean 4)
 
