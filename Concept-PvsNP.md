@@ -21,9 +21,20 @@ How do these stations relate to one of the biggest open problems in computer sci
 
 Quantum computers don't make NP-hard problems easy. They make *specific structured problems* easier by exploiting interference and entanglement in ways classical algorithms can't match. The stations here demonstrate that structure: periodicity (Shor), amplitude concentration (Grover), temporal smoothness (KV cache).
 
+## Recent Development: VP != VNP over Every Field (2026)
+
+A 70-page paper claims superpolynomial lower bounds for general arithmetic circuits computing the permanent (characteristic != 2) and the unsigned Hamiltonian-cycle polynomial (all fields), hence **VP != VNP over every field**.
+
+- **Model:** Claude · **Provider:** Anthropic (authors listed as "CLAUDE / ANTHROPIC")
+- **Source:** <https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf> · merged as PR #51, 2026-11-23
+- **Formalization:** ~73k lines of Lean 4; locally reproduced build passes (9032 jobs) and `#print axioms` shows exactly `[propext, Classical.choice, Quot.sound]`
+- **Reference copy in this repo:** `papers/vp_vnp/` (PDF + text + attribution/verification note)
+- **Caveats:** proofs were found and written by AI and have not been checked by a human mathematician; the bound is quasi-polynomial (not exponential); this is algebraic complexity, so it does **not** settle the Boolean P vs NP question.
+
 ## References
 
 - [Wikipedia: P versus NP problem](https://en.wikipedia.org/wiki/P_versus_NP_problem) — the problem itself
 - [Wikipedia: BQP](https://en.wikipedia.org/wiki/Bounded-error_quantum_polynomial_time) — what quantum computers can do efficiently
 - [Wikipedia: Quantum computational supremacy](https://en.wikipedia.org/wiki/Quantum_computational_supremacy) — where quantum beats classical
 - [Clay Mathematics Institute: P vs NP](https://www.claymath.org/millennium-problems/p-vs-np-problem) — the $1M prize problem
+- [VP != VNP over every field](https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf) — Claude (model) / Anthropic (provider), 2026; algebraic-complexity analogue, formalized in Lean 4
