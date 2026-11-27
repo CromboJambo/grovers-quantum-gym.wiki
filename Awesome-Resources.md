@@ -1,0 +1,81 @@
+# Awesome Resources
+
+Curated list of formalization efforts, papers, and references this gym has been working with. Not a comprehensive bibliography — just the things that are actually shaping what we're doing here.
+
+## Formalization Efforts (Active)
+
+The big ongoing projects turning open math problems into machine-checked Lean 4 proofs. These are where the field is moving right now.
+
+| Repo | What It Is | Why Read It |
+|------|-----------|-------------|
+| [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) | Community cleanup of Alpöge's RH + GRH proof (Lean 4, 3,800+ commits since Nov 20, 2026) | The actual proof our Riemann station computes below. 3,800 commits of community members making a 17M-line AI-generated proof readable and maintainable. Watch this repo to see how a formalization matures after announcement. |
+| [anthropics/formal-math](https://github.com/anthropics/formal-math) | Anthropic's Lean 4 formalizations: zeta23, ETH refutation, 3sum-apsp | Three distinct results in one repo. The ETH refutation (deterministic TM counting k-CNF satisfying assignments faster than 2^n) directly contradicts what our ETH station assumes — worth reading carefully. |
+| [openai/math](https://github.com/openai/math) | 730 manuscripts in 375 families from OpenAI's internal model (~42% formalized) | Raw research data at scale. The VP != VNP result we reference in `papers/vp_vnp/` comes from here. The "families" organization (principal result + companions + consequences) is a useful way to think about how proofs relate. |
+| [ChatAndBuild/conjectures](https://github.com/ChatAndBuild/conjectures) | 17 Lean projects, each an RH/GRH consequence with explicit constants | The "consequence machine" — given RH is true (per Alpöge), what follows? Each conjecture is a submodule with proof tiers tracking how much depends on RH vs. being unconditionally known. Clean structure for formalization work. |
+| [leanprover-community/batteries](https://github.com/leanprover-community/batteries) | Extended Lean library ("batteries included") | Infrastructure layer that many of the above build on. Where to look when a lemma is missing from Mathlib. The `proof_wanted` declaration system is a good model for tracking gaps. |
+
+## The RH Landscape
+
+Specific to Riemann Hypothesis work — both the proof and the computational side.
+
+- **[Alpöge's original remark](https://alpo.ge/remark.pdf)** (Nov 20, 2026) — 4 pages announcing the proof. Local copy in `papers/riemann_hypothesis/paper.pdf`.
+- **[Community Lean repo](https://github.com/leanprover-community/riemann-hypothesis)** — the maintained formalization. Proves RH + GRH for Dirichlet L-functions with no axioms beyond `propext`, `Quot.sound`, `Classical.choice`.
+- **[Alpöge–Furman zero simplicity](https://github.com/anthropics/formal-math/tree/main/zeta23)** (arXiv:2608.13637) — more than two thirds of zeta zeros are simple and on the critical line. Formalized in Lean 4.33.
+- **[Odlyzko 1987](https://www.ams.org/journals/mcom/1987-48-176/S0025-5718-1987-0866119-7/S0025-5718-1987-0866119-7.pdf)** — "The distribution of spacings between zeros of the zeta function." The original GUE comparison study. Our `docs/riemann/gue-comparison.md` is a smaller-scale replication of this.
+- **[Montgomery 1973](https://www.ams.org/journals/proc/1973-048-02/S0002-9939-1975-0368176-X/S0002-9939-1975-0368176-X.pdf)** — "The pair correlation of zeros of the zeta function." The theoretical basis for expecting GUE statistics.
+- **[List of Riemann zeta function zeros](https://en.wikipedia.org/wiki/List_of_Riemann_zeta_function_zeros)** — verified zero locations for cross-checking any computation.
+
+## Complexity Theory
+
+P vs NP, ETH, and the formalization of complexity results.
+
+- **[VP != VNP over every field](https://github.com/openai/math)** (Claude/Anthropic) — reference copy in `papers/vp_vnp/`. Proves VP ≠ VNP for all fields, settling a central question in algebraic complexity.
+- **[ETH refutation](https://github.com/anthropics/formal-math/tree/main/eth)** (Claude, Anthropic) — deterministic TM counting k-CNF satisfying assignments in subexponential time. If correct, this refutes the Exponential Time Hypothesis our ETH station is built around. Read before trusting the station's framing.
+- **[3SUM/APSP bounds](https://github.com/anthropics/formal-math/tree/main/3sum-apsp)** (Alman–Vassilevska Williams, arXiv:2610.06783) — 3SUM in O(n^1.9992), APSP in O(n^2.99942). Formalized item by item.
+- **[Clay Mathematics Institute](https://www.claymath.org/millennium-problems)** — the official source for Millennium Prize problem statements and status.
+
+## Navier-Stokes
+
+Millennium Prize: existence and smoothness of 3D Navier-Stokes solutions.
+
+- **[OpenAI Lean formalization](https://github.com/openai/math)** — NS-related formalizations in the 730-manuscript collection. Local reference data in `ns3d/`.
+- **[arXiv:2609.17642](https://arxiv.org/abs/2609.17642)** — 2D Navier-Stokes blowup simulation (local copy in `ns3d/arxiv-2609.17642.pdf`).
+- **Local solver** — `src/navier_stokes.rs` + `examples/ns3d.rs`: pseudo-spectral 3D solver with BKM blowup criterion tracking, ABC flow validation (rel err 3e-16), Taylor-Green vortex benchmark.
+
+## Lean Ecosystem
+
+Tools and libraries for working with formal math in Lean 4.
+
+- **[Mathlib documentation](https://leanprover-community.github.io/mathlib4_docs/)** — the main community library. Search here before writing a lemma from scratch.
+- **[Batteries](https://github.com/leanprover-community/batteries)** — extended library with `proof_wanted` tracking for missing lemmas.
+- **[Lean 4 documentation](https://leanprover.github.io/lean4/doc/)** — language reference and tutorial.
+- **[Palomar registry](https://palomar-registry.org/)** — submission template and registry used by `anthropics/formal-math` for formalization challenges.
+- **[nanoda](https://github.com/SebastianElkabetz/nanoda)** — independent Lean proof checker used to verify Alpöge's RH proof (accepts the same axioms as Lean's kernel but with a different implementation).
+
+## Key Papers Referenced by Stations
+
+Classical results that stations are built around. Most are linked from their respective station pages; this is the quick reference.
+
+| Station | Paper / Result | Year |
+|---------|---------------|------|
+| Grover Search | [Grover, "A fast quantum mechanical algorithm for database search"](https://arxiv.org/abs/quant-ph/9605043) | 1996 |
+| Shor Factoring | [Shor, "Polynomial-time algorithms for prime factorization and discrete logarithms"](https://arxiv.org/abs/quant-ph/9508027) | 1994 |
+| RSA Encryption | [Rivest, Shamir, Adleman, "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems"](https://people.csail.mit.edu/rivest/PDFs/BIT1978_GettingDigitalSignatures.pdf) | 1977 |
+| FFT | [Cooley & Tukey, "An algorithm for the machine calculation of complex Fourier series"](https://epubs.siam.org/doi/10.1137/0710001) | 1965 |
+| Attention Mechanism | [Vaswani et al., "Attention Is All You Need"](https://arxiv.org/abs/1706.03762) | 2017 |
+| Gödel Incompleteness | [Gödel, "Über formal unentscheidbare Sätze"](https://plato.stanford.edu/entries/goedel-incompleteness/) | 1931 |
+| Bell's Theorem | [Bell, "On the Einstein Podolsky Rosen paradox"](https://link.springer.com/article/10.1007/BF00752184) | 1964 |
+| Shannon Information Theory | [Shannon, "A Mathematical Theory of Communication"](https://arxiv.org/pdf/1804.03823.pdf) | 1948 |
+| Einstein Relativity | [Einstein, "Zur Elektrodynamik bewegter Körper"](https://en.wikipedia.org/wiki/Special_relativity) | 1905 |
+| Rovelli Relational QM | [Rovelli, "Relational quantum mechanics"](https://link.springer.com/article/10.1007/BF02171675) | 1996 |
+
+## General References
+
+- **[Clay Mathematics Institute](https://www.claymath.org/millennium-problems)** — Millennium Prize problem statements and status
+- **[Wikipedia: Quantum computing](https://en.wikipedia.org/wiki/Quantum_computing)** — general reference
+- **[Wikipedia: Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)** — the conjecture and its significance
+- **[Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/)** — for the philosophy stations (Gödel, Everett, Wheeler)
+
+---
+
+**Maintenance note**: This page is a living document. When a station references a new paper or repo, it goes here. When a formalization effort completes or is superseded, update the entry rather than leaving stale links. The goal is "what should someone read next?" not "everything that has ever been published."

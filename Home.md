@@ -42,6 +42,7 @@ It's like Gold's Gym or World's Gym. Not a description of every exercise availab
 
 ## References
 
+- **[Awesome Resources](Awesome-Resources.md)** — curated list of formalization efforts, papers, and references this gym works with
 - [Wikipedia: Quantum computing](https://en.wikipedia.org/wiki/Quantum_computing)
 - [Wikipedia: Grover's algorithm](https://en.wikipedia.org/wiki/Grover%27s_algorithm)
 - [Wikipedia: Shor's algorithm](https://en.wikipedia.org/wiki/Shor%27s_algorithm)
