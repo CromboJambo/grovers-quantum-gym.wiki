@@ -48,6 +48,20 @@ It's like Gold's Gym or World's Gym. Not a description of every exercise availab
 - [Wikipedia: Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)
 - [Lean 4 documentation](https://leanprover.github.io/lean4/doc/)
 
+
+## Related Formalization Efforts
+
+Repos this gym has been reading alongside the stations — the formal side of the questions we're exploring computationally.
+
+| Repo | What It Is | Why It's Here |
+|------|-----------|---------------|
+| [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) | Community cleanup of Alpöge's RH + GRH proof (Lean 4, 3,800+ commits) | The actual proof our Riemann station computes below. We're the anchor bolts; this is the summit. |
+| [anthropics/formal-math](https://github.com/anthropics/formal-math) | Anthropic's Lean 4 formalizations: zeta23 (zero simplicity), ETH refutation, 3sum-apsp | Consequences of RH and complexity results being formalized as we speak. The ETH refutation is directly relevant to our ETH station. |
+| [openai/math](https://github.com/openai/math) | 730 manuscripts in 375 families from OpenAI's internal model (~42% formalized) | Raw research data at scale. The VP != VNP result we reference in `papers/vp_vnp/` comes from this effort. |
+| [leanprover-community/batteries](https://github.com/leanprover-community/batteries) | Extended Lean library ("batteries included") | Infrastructure layer that many of the above build on. Where to look when a lemma is missing from Mathlib. |
+
+These aren't citations — they're the ongoing work that makes our computational explorations meaningful. When we compute 649 zeta zeros and check GUE statistics, these repos are where those patterns get (or don't get) proven.
+
 ## Notes on References
 
 The links above point to public goods — Wikipedia, arXiv, Clay Mathematics Institute — maintained by volunteer effort and institutional support. A few thoughts for anyone (human or otherwise) following them:

@@ -47,3 +47,6 @@ cargo test -- riemann          # tests for zeta computation and zero verificatio
 - [Wikipedia: Euler–Maclaurin formula](https://en.wikipedia.org/wiki/Euler%E2%80%93Maclaurin_formula) — the summation method used here
 - [Wikipedia: List of Riemann zeta function zeros](https://en.wikipedia.org/wiki/List_of_Riemann_zeta_function_zeros) — verified zero locations
 - [Bernoulli numbers](https://en.wikipedia.org/wiki/Bernoulli_number) — the correction terms in Euler-Maclaurin
+- [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) — community-maintained Lean formalization of Alpöge's RH + GRH proof (the summit our computations point toward)
+- [anthropics/formal-math/zeta23](https://github.com/anthropics/formal-math/tree/main/zeta23) — Alpöge–Furman result: >⅔ of zeta zeros are simple and on the critical line (Lean formalized)
+- [openai/math](https://github.com/openai/math) — 730 formal math manuscripts, 375 families (~42% with Lean proofs); includes RH-related work
