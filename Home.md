@@ -23,6 +23,7 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [Riemann Hypothesis](Station-RH) | Zeta function on the critical strip | Euler-Maclaurin summation |
 | [Einstein Relativity](Station-Relativity) | Time dilation, proper time, Doppler shift, twin paradox | Spacetime is not absolute |
 | [Rovelli: Relational QM](Station-Rovelli) | Properties as interactions; quantum Zeno; double-slit disturbance | No observer-independent state |
+| [Schanuel's Conjecture](Station-Schanuel) | Algebraic independence of e, π, log π, e^π, π^e; four exponentials; Tarski decidability | trdeg ≥ rk — OpenAI Family 382 |
 
 ## Formalizations (Lean 4)
 
