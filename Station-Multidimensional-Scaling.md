@@ -32,7 +32,7 @@ The limits interpolate between two extremes: L → ∞ gives |X_n| → n (n disc
 
 ## Formalization
 
-`lean/MagnitudeGeometry.lean` — 25 theorems, no `sorry`:
+[Formalization:MagnitudeGeometry](Formalization-MagnitudeGeometry) carries the full inventory; `lean/MagnitudeGeometry.lean` — 25 theorems, no `sorry`:
 
 - Two-point magnitude 2/(1+e^(−L)) with unique Leinster weighting (Z positive definite, hence invertible).
 - The n-point equilateral generalization above: existence, uniqueness, constant weights for L > 0, strict bounds 1 < |X_n| < n for n ≥ 2, and specialization to the two-point formula at n = 2.
