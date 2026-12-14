@@ -33,7 +33,7 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 |--------------|---------------|--------|
 | [PositionalCompress](Formalization-PositionalCompress) | Lossless roundtrip for positional compression | 🔄 In progress (1 inductive case remaining) |
 | [KvCacheCompress](Formalization-KvCacheCompress) | Bounded reconstruction error for LLM KV caches | ✅ Complete (8 theorems, 0 sorries) |
-| [MagnitudeGeometry](Formalization-MagnitudeGeometry) | Leinster magnitude: two-point + equilateral closed forms; star-metric independence certificate | ✅ Complete (25 theorems, 0 sorries) |
+| [MagnitudeGeometry](Formalization-MagnitudeGeometry) | Leinster magnitude: two-point + equilateral closed forms; star-metric independence certificate; fiber structure — magnitude does not determine geometry | ✅ Complete (32 theorems, 0 sorries) |
 
 ## Concepts
 
