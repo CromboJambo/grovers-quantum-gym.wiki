@@ -6,8 +6,8 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 
 ```bash
 cargo build --release
-cargo run --release            # full session through all 40 stations
-cargo test                     # 425 tests
+cargo run --release            # full session through every station
+cargo test                     # 444 tests
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
@@ -26,6 +26,7 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [Schanuel's Conjecture](Station-Schanuel) | Algebraic independence of e, π, log π, e^π, π^e; four exponentials; Tarski decidability | trdeg ≥ rk — OpenAI Family 382 |
 | [ABC Conjecture](Station-Abc-Conjecture) | Effective abc bound, quality scan of all coprime triples c ≤ 10⁴, sharpness families | Primes control size, not multiplicities |
 | [Multidimensional Scaling](Station-Multidimensional-Scaling) | Classical MDS — recover configurations from distances alone; Leinster magnitude vs Schoenberg realizability | Magnitude counts points without coordinates |
+| [Tensor Rank Geometry](Station-Tensor-Rank-Geometry) | Strassen ⟨2⟩ as an explicit rank-7 identity; eight-numbers tensor where {rank ≤ 2} is not closed — no best rank-2 approximation exists | Low-rank approximation is ill-posed for tensors |
 
 ## Formalizations (Lean 4)
 
