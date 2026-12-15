@@ -1,0 +1,43 @@
+# Station Versioning Policy — how the gym grades formal verification
+
+Each station declares a `STATION` constant (name, version, `formalized` flag, notes) in its Rust module; the gym session prints a registry of every station and its status at the end of a run. Versions grade how far a station's core claims are backed by machine-checked proofs — not how much code exists.
+
+## Versions
+
+| Version | Meaning |
+|---------|---------|
+| `0.0.x` | Simulation runs correctly; no formal verification in this repo |
+| `0.1.0` | Key claims have **audited** Lean 4 formalization (see below) |
+| `1.0.0` | Full theorem coverage for the station's core claims |
+
+Stations that gain new formalized sections beyond the 0.1.0 release bump the minor (`0.1.x → 0.2.x`). The authoritative status is each module's `STATION` constant — never a count copied from docs or tables, including this one.
+
+## What "audited" means
+
+A compiling Lean file is not enough. A station earns 0.1.0 only when its core claims survive three checks:
+
+1. **Explicit build** — `lake build <Target>` succeeds for the cited library. The package declares no default target; a bare `lake build` silently builds almost nothing.
+2. **Axiom closure** — `#print axioms` output for every declaration contains only the standard set `[propext, Classical.choice, Quot.sound]`. Non-standard flags are classified, not lumped: `sorryAx` means admitted (unproven); `<name>._native.native_decide.ax_*` means proven but kernel-checking delegates to native compilation — a weaker trust level than pure kernel reduction.
+3. **Statement fidelity** — the theorem statements match what the station claims to prove, cross-checked against the README inventory, spec documents, and station metadata.
+
+The `formalized: true` flag prints as "formally verified in Lean" — it must cite an actual Lean artifact under `lean/`. Rust-side verification does not qualify.
+
+## Current status (December 2026 full-repo audit)
+
+The first complete audit swept 538 declarations across all 14 declared libraries plus 2 orphan work files, cross-validating the `#print axioms` results against build-log sorry warnings. Full record with per-library tables: `docs/lean/audit-2026-12-15.md` in the code repository.
+
+| Station | Version | Audit verdict |
+|---------|---------|---------------|
+| `multidimensional_scaling` | 0.2.0 | **verified** — MagnitudeGeometry, 44/44 declarations axiom-clean (32 theorems + 12 definitions) |
+| `positional_tracing` | 0.1.0 | **partial** — KvCacheCompress clean; PositionalCompress main roundtrip theorem admits one inductive case (`compress_reconstruct_aux_lossless`) |
+| `grover_coset_search` | 0.2.0 | **flagged** — carries `formalized: true` but cites no Lean artifact; its verification is Rust-side (orbit-stabilizer checks). Flag correction pending owner decision |
+
+All other stations are simulations at `0.0.x`. Nine libraries in the repo are fully axiom-clean (MagnitudeGeometry, KvCacheCompress, HSPSkeleton, AlphaRenaming, ExprLocallyNameless, PrimeSpectrum, ConcreteGroups, NumberTheoryRSA, ShorSkeleton); PvsNP's five admits are tracked under a repair plan (`docs/state/g3-evaluator-design.md`).
+
+Two structural findings worth knowing before consuming these libraries: four of them (RiemannHypothesis, VPvsVNP, NumberTheoryRSA, ConcreteGroups) use the `module` keyword, and their constants are not visible via classic `import` from outside — importing them currently exposes nothing usable. And the audit's repair queue (PvsNP G3, SimpleTMToFinTM2 spec completion, PositionalCompress aux lemma) is where the next formalization work lands.
+
+## References
+
+- `docs/lean/audit-2026-12-15.md` — the audit record: methodology, per-library axiom tables, fidelity findings
+- Formalization pages linked from [Home](Home) for the three Lean-backed libraries
+- Lean 4 documentation on `#print axioms` and the standard axiom set

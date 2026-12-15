@@ -36,6 +36,8 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [KvCacheCompress](Formalization-KvCacheCompress) | Bounded reconstruction error for LLM KV caches | ✅ Complete (8 theorems, 0 sorries) |
 | [MagnitudeGeometry](Formalization-MagnitudeGeometry) | Leinster magnitude: two-point + equilateral closed forms; star-metric independence certificate; fiber structure — magnitude does not determine geometry | ✅ Complete (32 theorems, 0 sorries) |
 
+Station versions grade how deep that formalization goes — see [Station Versioning Policy](Station-Versioning-Policy), which carries the December 2026 full-repo audit results.
+
 ## Concepts
 
 - [Why Classical Simulations?](Concept-Classical-Simulations) — what this repo is and isn't
