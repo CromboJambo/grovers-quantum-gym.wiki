@@ -29,7 +29,7 @@ The first complete audit swept 538 declarations across all 14 declared libraries
 | Station | Version | Audit verdict |
 |---------|---------|---------------|
 | `multidimensional_scaling` | 0.2.0 | **verified** — MagnitudeGeometry, 44/44 declarations axiom-clean (32 theorems + 12 definitions) |
-| `positional_tracing` | 0.1.0 | **partial** — KvCacheCompress clean; PositionalCompress main roundtrip theorem admits one inductive case (`compress_reconstruct_aux_lossless`) |
+| `positional_tracing` | 0.0.1 | **corrected** — was partial at audit time (KvCacheCompress axiom-clean 15/15; PositionalCompress main roundtrip theorem admits one inductive case via `compress_reconstruct_aux_lossless`); flag and version reset per policy the same day. Re-earns 0.1.0 on aux-lemma discharge |
 | `grover_coset_search` | 0.0.1 | **corrected** — was flagged at audit time (`formalized: true` at 0.2.0 with no Lean artifact); flag reset to false and version to 0.0.x per policy the same day. Its verification is Rust-side orbit-stabilizer checks |
 
 All other stations are simulations at `0.0.x`. Nine libraries in the repo are fully axiom-clean (MagnitudeGeometry, KvCacheCompress, HSPSkeleton, AlphaRenaming, ExprLocallyNameless, PrimeSpectrum, ConcreteGroups, NumberTheoryRSA, ShorSkeleton); PvsNP's five admits are tracked under a repair plan (`docs/state/g3-evaluator-design.md`).
