@@ -7,7 +7,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 ```bash
 cargo build --release
 cargo run --release            # full session through every station
-cargo test                     # 444 tests
+cargo test                     # 461 tests (459 pass; 2 known-red simple_tm mover cross-checks)
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
@@ -27,14 +27,16 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [ABC Conjecture](Station-Abc-Conjecture) | Effective abc bound, quality scan of all coprime triples c ≤ 10⁴, sharpness families | Primes control size, not multiplicities |
 | [Multidimensional Scaling](Station-Multidimensional-Scaling) | Classical MDS — recover configurations from distances alone; Leinster magnitude vs Schoenberg realizability | Magnitude counts points without coordinates |
 | [Tensor Rank Geometry](Station-Tensor-Rank-Geometry) | Strassen ⟨2⟩ as an explicit rank-7 identity; eight-numbers tensor where {rank ≤ 2} is not closed — no best rank-2 approximation exists | Low-rank approximation is ill-posed for tensors |
+| [Theta-Lift Mechanism](Station-Theta-Lift-Mechanism) | Exact-arithmetic checkpoint of the Alpöge–Claude Dirichlet GRH mechanism over ℚ(i) — χ₄ splitting, Gram-determinant index cost, Chebyshev product formula (Planat exposition) | Size-versus-divisibility |
 
 ## Formalizations (Lean 4)
 
 | Formalization | What It Proves | Status |
 |--------------|---------------|--------|
-| [PositionalCompress](Formalization-PositionalCompress) | Lossless roundtrip for positional compression | 🔄 In progress (1 inductive case remaining) |
+| [PositionalCompress](Formalization-PositionalCompress) | Lossless roundtrip for positional compression — List ℕ, bounded-width domain mirroring Rust i64/i128 arithmetic; stateful induction over the compressor's accumulator structure | ✅ Complete (22 theorems, 0 sorries — discharged Dec 2026) |
 | [KvCacheCompress](Formalization-KvCacheCompress) | Bounded reconstruction error for LLM KV caches | ✅ Complete (8 theorems, 0 sorries) |
 | [MagnitudeGeometry](Formalization-MagnitudeGeometry) | Leinster magnitude: two-point + equilateral closed forms; star-metric independence certificate; fiber structure — magnitude does not determine geometry | ✅ Complete (32 theorems, 0 sorries) |
+| [ThetaLiftMechanism](Formalization-ThetaLiftMechanism) | Dirichlet GRH theta-lift mechanism over ℚ(i): χ₄ splitting, Gram-determinant index cost, Chebyshev product formula — mechanism checkpoint of the Alpöge–Claude argument | ✅ Complete (28 theorems, 0 sorries) |
 
 Station versions grade how deep that formalization goes — see [Station Versioning Policy](Station-Versioning-Policy), which carries the December 2026 full-repo audit results.
 

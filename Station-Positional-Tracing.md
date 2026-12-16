@@ -31,7 +31,12 @@ Related work on KV cache compression:
 
 ## Formalization
 
-See [Lean: KvCacheCompress](Formalization-KvCacheCompress) for the bounded-error proof in Lean 4.
+Two Lean libraries back this station (see [Station Versioning Policy](Station-Versioning-Policy)):
+
+- [Lean: PositionalCompress](Formalization-PositionalCompress) — lossless roundtrip for positional compression, proved for every sequence inside a bounded-width domain mirroring the Rust i64/i128 arithmetic. Discharged Dec 2026: 41/41 declarations axiom-clean, zero sorryAx.
+- [Lean: KvCacheCompress](Formalization-KvCacheCompress) — bounded reconstruction error for LLM KV caches; 15/15 declarations axiom-clean.
+
+The station ships at version 0.1.0, `formalized: true` — re-earned on the PositionalCompress discharge per the audit's discharge clause (`docs/lean/positional-compress-discharge-2026-12-16.md` in the code repository).
 
 ## Running This Station
 

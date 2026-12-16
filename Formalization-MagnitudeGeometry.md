@@ -52,7 +52,7 @@ lake build MagnitudeGeometry
 
 ## Status
 
-✅ Complete — 32 theorems + 12 definitions across five sections, no `sorry`. PositionalCompress has one inductive case remaining; KvCacheCompress is complete at 8 theorems. MagnitudeGeometry is the largest and only one built entirely on established distance geometry.
+✅ Complete — 32 theorems + 12 definitions across five sections, no `sorry`. PositionalCompress discharged Dec 2026 (41/41 declarations axiom-clean); KvCacheCompress is complete at 8 theorems. MagnitudeGeometry remains the largest and only one built entirely on established distance geometry.
 
 ## References
 

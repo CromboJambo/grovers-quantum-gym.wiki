@@ -29,12 +29,14 @@ The first complete audit swept 538 declarations across all 14 declared libraries
 | Station | Version | Audit verdict |
 |---------|---------|---------------|
 | `multidimensional_scaling` | 0.2.0 | **verified** — MagnitudeGeometry, 44/44 declarations axiom-clean (32 theorems + 12 definitions) |
-| `positional_tracing` | 0.0.1 | **corrected** — was partial at audit time (KvCacheCompress axiom-clean 15/15; PositionalCompress main roundtrip theorem admits one inductive case via `compress_reconstruct_aux_lossless`); flag and version reset per policy the same day. Re-earns 0.1.0 on aux-lemma discharge |
+| `positional_tracing` | 0.1.0 | **corrected, then re-earned** — was partial at audit time (KvCacheCompress axiom-clean 15/15; PositionalCompress main roundtrip theorem admits one inductive case via `compress_reconstruct_aux_lossless`); flag and version reset per policy the same day. Re-earned 0.1.0 on Dec 2026 discharge: sortedness dropped, explicit bounded-width domain hypotheses mirroring Rust i64/i128 arithmetic; import-method sweep 41/41 declarations axiom-clean; fidelity note `docs/lean/positional-compress-discharge-2026-12-16.md` |
 | `grover_coset_search` | 0.0.1 | **corrected** — was flagged at audit time (`formalized: true` at 0.2.0 with no Lean artifact); flag reset to false and version to 0.0.x per policy the same day. Its verification is Rust-side orbit-stabilizer checks |
 
 All other stations are simulations at `0.0.x`. Nine libraries in the repo are fully axiom-clean (MagnitudeGeometry, KvCacheCompress, HSPSkeleton, AlphaRenaming, ExprLocallyNameless, PrimeSpectrum, ConcreteGroups, NumberTheoryRSA, ShorSkeleton); PvsNP's five admits are tracked under a repair plan (`docs/state/g3-evaluator-design.md`).
 
-Two structural findings worth knowing before consuming these libraries: four of them (RiemannHypothesis, VPvsVNP, NumberTheoryRSA, ConcreteGroups) use the `module` keyword, and their constants are not visible via classic `import` from outside — importing them currently exposes nothing usable. And the audit's repair queue (PvsNP G3, SimpleTMToFinTM2 spec completion, PositionalCompress aux lemma) is where the next formalization work lands.
+**Post-audit updates (December 2026):** `theta_lift_mechanism` added at 0.1.0 (`formalized: true`) — `lean/ThetaLiftMechanism.lean`, 35 declarations, concat-method axiom sweep clean, statement-fidelity note `docs/lean/theta-lift-audit-2026-12-15.md`; see [Station: Theta-Lift Mechanism](Station-Theta-Lift-Mechanism). `positional_tracing` re-earned 0.1.0 on the PositionalCompress discharge (row above) — with it, ten libraries are fully axiom-clean.
+
+Two structural findings worth knowing before consuming these libraries: four of them (RiemannHypothesis, VPvsVNP, NumberTheoryRSA, ConcreteGroups) use the `module` keyword, and their constants are not visible via classic `import` from outside — importing them currently exposes nothing usable. And the audit's repair queue (PvsNP G3, SimpleTMToFinTM2 spec completion — the PositionalCompress aux-lemma item discharged Dec 2026) is where the next formalization work lands.
 
 ## References
 
