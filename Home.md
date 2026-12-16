@@ -7,7 +7,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 ```bash
 cargo build --release
 cargo run --release            # full session through every station
-cargo test                     # 461 tests (459 pass; 2 known-red simple_tm mover cross-checks)
+cargo test                     # 471 tests (469 pass; 2 known-red simple_tm mover cross-checks)
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
@@ -28,6 +28,7 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [Multidimensional Scaling](Station-Multidimensional-Scaling) | Classical MDS — recover configurations from distances alone; Leinster magnitude vs Schoenberg realizability | Magnitude counts points without coordinates |
 | [Tensor Rank Geometry](Station-Tensor-Rank-Geometry) | Strassen ⟨2⟩ as an explicit rank-7 identity; eight-numbers tensor where {rank ≤ 2} is not closed — no best rank-2 approximation exists | Low-rank approximation is ill-posed for tensors |
 | [Theta-Lift Mechanism](Station-Theta-Lift-Mechanism) | Exact-arithmetic checkpoint of the Alpöge–Claude Dirichlet GRH mechanism over ℚ(i) — χ₄ splitting, Gram-determinant index cost, Chebyshev product formula (Planat exposition) | Size-versus-divisibility |
+| [Lattice Energies](Station-Lattice-Energies) | Triangular-lattice optimality (OpenAI family 090): exact ℤ[ω] structure, χ₃-controlled shell counts, certificate node residues mod 36, density-matched patch energies, Cohn–Elkies π/(2√3) + the Gaussian obstruction gap | Minimality is combinatorial before it is analytic |
 
 ## Formalizations (Lean 4)
 
@@ -67,7 +68,7 @@ Repos this gym has been reading alongside the stations — the formal side of th
 |------|-----------|---------------|
 | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) | Community cleanup of Alpöge's RH + GRH proof (Lean 4, 3,800+ commits) | The actual proof our Riemann station computes below. We're the anchor bolts; this is the summit. |
 | [anthropics/formal-math](https://github.com/anthropics/formal-math) | Anthropic's Lean 4 formalizations: zeta23 (zero simplicity), ETH refutation, 3sum-apsp, VP≠VNP, lattice-based cryptography (four papers), invariant subspace problem (negative solution) | Consequences of RH and complexity results being formalized as we speak. The ETH refutation is directly relevant to our ETH station; `lattices/` formalizes the Ring-LWE paper vendored in `papers/ring_lwe_quantum_breakthrough/`. |
-| [openai/math](https://github.com/openai/math) | 752 manuscripts covering 380 result families from OpenAI's internal model (~42% formalized; Dec 15, 2026 repo state) | Raw research data at scale. Three clusters vendored Dec 2026 with station plans drafted (`docs/station-plans/`): projection/convex geometry (Mahler/Petty/Lax — families 087/088/095), Euclidean distance sets (Falconer/Erdős — 073/166/167), triangular-lattice optimality (090). The VP != VNP result in `papers/vp_vnp/` comes from this effort. |
+| [openai/math](https://github.com/openai/math) | 752 manuscripts covering 380 result families from OpenAI's internal model (~42% formalized; Dec 15, 2026 repo state) | Raw research data at scale. Three clusters vendored Dec 2026 (`docs/station-plans/`): projection/convex geometry (Mahler/Petty/Lax — families 087/088/095), Euclidean distance sets (Falconer/Erdős — 073/166/167), triangular-lattice optimality (090) — the last operationalized as the [Lattice Energies](Station-Lattice-Energies) station; the other two still planned. The VP != VNP result in `papers/vp_vnp/` comes from this effort. |
 | [leanprover-community/batteries](https://github.com/leanprover-community/batteries) | Extended Lean library ("batteries included") | Infrastructure layer that many of the above build on. Where to look when a lemma is missing from Mathlib. |
 
 These aren't citations — they're the ongoing work that makes our computational explorations meaningful. When we compute 649 zeta zeros and check GUE statistics, these repos are where those patterns get (or don't get) proven.

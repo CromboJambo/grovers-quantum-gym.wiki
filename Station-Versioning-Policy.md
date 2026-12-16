@@ -34,12 +34,12 @@ The first complete audit swept 538 declarations across all 14 declared libraries
 
 All other stations are simulations at `0.0.x`. Nine libraries in the repo are fully axiom-clean (MagnitudeGeometry, KvCacheCompress, HSPSkeleton, AlphaRenaming, ExprLocallyNameless, PrimeSpectrum, ConcreteGroups, NumberTheoryRSA, ShorSkeleton); PvsNP's five admits are tracked under a repair plan (`docs/state/g3-evaluator-design.md`).
 
-**Post-audit updates (December 2026):** `theta_lift_mechanism` added at 0.1.0 (`formalized: true`) — `lean/ThetaLiftMechanism.lean`, 35 declarations, concat-method axiom sweep clean, statement-fidelity note `docs/lean/theta-lift-audit-2026-12-15.md`; see [Station: Theta-Lift Mechanism](Station-Theta-Lift-Mechanism). `positional_tracing` re-earned 0.1.0 on the PositionalCompress discharge (row above) — with it, ten libraries are fully axiom-clean.
+**Post-audit updates (December 2026):** `theta_lift_mechanism` added at 0.1.0 (`formalized: true`) — `lean/ThetaLiftMechanism.lean`, 35 declarations, concat-method axiom sweep clean, statement-fidelity note `docs/lean/theta-lift-audit-2026-12-15.md`; see [Station: Theta-Lift Mechanism](Station-Theta-Lift-Mechanism). `positional_tracing` re-earned 0.1.0 on the PositionalCompress discharge (row above) — with it, ten libraries are fully axiom-clean. `lattice_energies` added at 0.0.1 (`formalized: false`) — first station operationalized from the vendored OpenAI geometry clusters (family 090); see [Station: Lattice Energies](Station-Lattice-Energies).
 
 Two structural findings worth knowing before consuming these libraries: four of them (RiemannHypothesis, VPvsVNP, NumberTheoryRSA, ConcreteGroups) use the `module` keyword, and their constants are not visible via classic `import` from outside — importing them currently exposes nothing usable. And the audit's repair queue (PvsNP G3, SimpleTMToFinTM2 spec completion — the PositionalCompress aux-lemma item discharged Dec 2026) is where the next formalization work lands.
 
 ## References
 
 - `docs/lean/audit-2026-12-15.md` — the audit record: methodology, per-library axiom tables, fidelity findings
-- Formalization pages linked from [Home](Home) for the three Lean-backed libraries
+- Formalization pages linked from [Home](Home) for the four Lean-backed libraries
 - Lean 4 documentation on `#print axioms` and the standard axiom set
