@@ -7,7 +7,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 ```bash
 cargo build --release
 cargo run --release            # full session through every station
-cargo test                     # 471 tests (469 pass; 2 known-red simple_tm mover cross-checks)
+cargo test                     # 472 tests — all green
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
