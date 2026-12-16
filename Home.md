@@ -7,7 +7,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 ```bash
 cargo build --release
 cargo run --release            # full session through every station
-cargo test                     # 472 tests — all green
+cargo test                    # 523 tests — all green
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
@@ -29,6 +29,9 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [Tensor Rank Geometry](Station-Tensor-Rank-Geometry) | Strassen ⟨2⟩ as an explicit rank-7 identity; eight-numbers tensor where {rank ≤ 2} is not closed — no best rank-2 approximation exists | Low-rank approximation is ill-posed for tensors |
 | [Theta-Lift Mechanism](Station-Theta-Lift-Mechanism) | Exact-arithmetic checkpoint of the Alpöge–Claude Dirichlet GRH mechanism over ℚ(i) — χ₄ splitting, Gram-determinant index cost, Chebyshev product formula (Planat exposition) | Size-versus-divisibility |
 | [Lattice Energies](Station-Lattice-Energies) | Triangular-lattice optimality (OpenAI family 090): exact ℤ[ω] structure, χ₃-controlled shell counts, certificate node residues mod 36, density-matched patch energies, Cohn–Elkies π/(2√3) + the Gaussian obstruction gap | Minimality is combinatorial before it is analytic |
+| [Three Observers](Station-Three-Observers) | One number line under three metrics — archimedean magnitude vs 2-adic/3-adic divisibility; Ostrowski's exhaustive observer list made concrete: valuation tables, order inversions, ultrametric certificates, product-formula sweep, ball geometry, convergence divergence | There is no fourth observer |
+| [Projection & Convex Geometry](Station-Projection-Convex-Geometry) | Mahler volume products (Hanner recursion sweep, 275 expressions exact), Petty projection bodies + the Brannen counterexample with every arithmetic link exact, hyperbolicity-cone lifts resolving the degree-16-vs-20 headline | Polarity and exactness over floats |
+| [Distance Sets](Station-Distance-Sets) | How few distinct distances can n points force? Grid extremality with exact difference-vector counts, pinned-distance fibers certified by D₄ group theory, unit distances on lattices; Falconer attributed not simulated | Structure forces repetitions |
 
 ## Formalizations (Lean 4)
 
@@ -38,6 +41,7 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [KvCacheCompress](Formalization-KvCacheCompress) | Bounded reconstruction error for LLM KV caches | ✅ Complete (8 theorems, 0 sorries) |
 | [MagnitudeGeometry](Formalization-MagnitudeGeometry) | Leinster magnitude: two-point + equilateral closed forms; star-metric independence certificate; fiber structure — magnitude does not determine geometry | ✅ Complete (32 theorems, 0 sorries) |
 | [ThetaLiftMechanism](Formalization-ThetaLiftMechanism) | Dirichlet GRH theta-lift mechanism over ℚ(i): χ₄ splitting, Gram-determinant index cost, Chebyshev product formula — mechanism checkpoint of the Alpöge–Claude argument | ✅ Complete (28 theorems, 0 sorries) |
+| [DistanceSetCertificates](Formalization-DistanceSetCertificates) | Distance-set certificates: grid difference-set theorem, fiber invariance under distance-preserving maps, circle+center exception — all general; Jacobi/Gauss instances kernel-decidable | ✅ Complete (17 theorems, 0 sorries — audited Dec 2026) |
 
 Station versions grade how deep that formalization goes — see [Station Versioning Policy](Station-Versioning-Policy), which carries the December 2026 full-repo audit results.
 
