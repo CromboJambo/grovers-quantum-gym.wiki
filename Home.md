@@ -7,7 +7,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 ```bash
 cargo build --release
 cargo run --release            # full session through every station
-cargo test                    # 523 tests — all green
+cargo test                    # 604 tests — all green
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
@@ -42,6 +42,8 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [MagnitudeGeometry](Formalization-MagnitudeGeometry) | Leinster magnitude: two-point + equilateral closed forms; star-metric independence certificate; fiber structure — magnitude does not determine geometry | ✅ Complete (32 theorems, 0 sorries) |
 | [ThetaLiftMechanism](Formalization-ThetaLiftMechanism) | Dirichlet GRH theta-lift mechanism over ℚ(i): χ₄ splitting, Gram-determinant index cost, Chebyshev product formula — mechanism checkpoint of the Alpöge–Claude argument | ✅ Complete (28 theorems, 0 sorries) |
 | [DistanceSetCertificates](Formalization-DistanceSetCertificates) | Distance-set certificates: grid difference-set theorem, fiber invariance under distance-preserving maps, circle+center exception — all general; Jacobi/Gauss instances kernel-decidable | ✅ Complete (17 theorems, 0 sorries — audited Dec 2026) |
+| [SimpleTMToFinTM2](Formalization-SimpleTMToFinTM2) | Windowed-tape SimpleTM simulated inside stack-based FinTM2 — simOneStep / simAccepts / simSoundness (iff); TM2 is the machine class the Cook–Levin verifier speaks | ✅ Complete (81 declarations, 0 sorries — discharged Dec 2026) |
+| Cook–Levin verifier repair + WalkLedger termination | `NP_reduces_to_SAT` stated (`∀ L, InNP L → PolyTimeReducible L SAT`) with the full equivalence chain proved; leg 4a (builder TM2-computability) admitted; WalkLedger B.2 substrate in progress — chain-phase well-founded reachability of the driver state proved, `walk_terminates` not yet assembled | 🚧 In progress (Dec 2026) — narrative in [The P vs NP Connection](Concept-PvsNP) |
 
 Station versions grade how deep that formalization goes — see [Station Versioning Policy](Station-Versioning-Policy), which carries the December 2026 full-repo audit results.
 
@@ -72,7 +74,7 @@ Repos this gym has been reading alongside the stations — the formal side of th
 |------|-----------|---------------|
 | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) | Community cleanup of Alpöge's RH + GRH proof (Lean 4, 3,800+ commits) | The actual proof our Riemann station computes below. We're the anchor bolts; this is the summit. |
 | [anthropics/formal-math](https://github.com/anthropics/formal-math) | Anthropic's Lean 4 formalizations: zeta23 (zero simplicity), ETH refutation, 3sum-apsp, VP≠VNP, lattice-based cryptography (four papers), invariant subspace problem (negative solution) | Consequences of RH and complexity results being formalized as we speak. The ETH refutation is directly relevant to our ETH station; `lattices/` formalizes the Ring-LWE paper vendored in `papers/ring_lwe_quantum_breakthrough/`. |
-| [openai/math](https://github.com/openai/math) | 752 manuscripts covering 380 result families from OpenAI's internal model (~42% formalized; Dec 15, 2026 repo state) | Raw research data at scale. Three clusters vendored Dec 2026 (`docs/station-plans/`): projection/convex geometry (Mahler/Petty/Lax — families 087/088/095), Euclidean distance sets (Falconer/Erdős — 073/166/167), triangular-lattice optimality (090) — the last operationalized as the [Lattice Energies](Station-Lattice-Energies) station; the other two still planned. The VP != VNP result in `papers/vp_vnp/` comes from this effort. |
+| [openai/math](https://github.com/openai/math) | 752 manuscripts covering 380 result families from OpenAI's internal model (~42% formalized; Dec 15, 2026 repo state) | Raw research data at scale. Three clusters vendored Dec 2026 (`docs/station-plans/`): projection/convex geometry (Mahler/Petty/Lax — families 087/088/095), Euclidean distance sets (Falconer/Erdős — 073/166/167), triangular-lattice optimality (090). All three operationalized Dec 2026: [Lattice Energies](Station-Lattice-Energies), [Projection & Convex Geometry](Station-Projection-Convex-Geometry), [Distance Sets](Station-Distance-Sets). The VP != VNP result in `papers/vp_vnp/` comes from this effort. |
 | [leanprover-community/batteries](https://github.com/leanprover-community/batteries) | Extended Lean library ("batteries included") | Infrastructure layer that many of the above build on. Where to look when a lemma is missing from Mathlib. |
 
 These aren't citations — they're the ongoing work that makes our computational explorations meaningful. When we compute 649 zeta zeros and check GUE statistics, these repos are where those patterns get (or don't get) proven.
