@@ -75,6 +75,7 @@ Classical results that stations are built around. Most are linked from their res
 - **[Wikipedia: Quantum computing](https://en.wikipedia.org/wiki/Quantum_computing)** — general reference
 - **[Wikipedia: Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis)** — the conjecture and its significance
 - **[Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/)** — for the philosophy stations (Gödel, Everett, Wheeler)
+- **[AFP: Nested Multisets, Hereditary Multisets, Syntactic Ordinals](https://isa-afp.org/entries/Nested_Multisets_Ordinals.html)** (Blanchette–Fleury–Traytel, Isabelle/HOL, 2016) — well-founded and linear Dershowitz–Manna nested-multiset order; hereditary multisets isomorphic to syntactic ordinals < ε₀ in Cantor normal form. Vendored in `papers/nested_multisets_ordinals/`, attached to the Turing Machines & Halting Problem station: the termination-proof side of the halting-problem story — Goodstein sequences and the Hydra battle terminate, but not provably in Peano arithmetic; ordinals below ε₀ are exactly the extra well-founded machinery.
 
 ---
 
