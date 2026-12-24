@@ -33,6 +33,21 @@ This is a *verification* station — it doesn't prove the Riemann Hypothesis (th
 
 Context: Levent Alpöge announced a Lean 4 formalization of RH verification on November 20, 2026. This station is the computational counterpart.
 
+## Zeta Champions Experiment (Dec 2026)
+
+A *zeta champion* is a local maximum of |ζ(1/2 + it)| exceeding every earlier value. Conrey–Farmer–Hiary–Looi–Pearce-Crump–Rubinstein–Stahura–Stahura compute the complete list below t < 2^59 assuming RH: 237 champions, largest |ζ| ≈ 1423.45 at t ≈ 3.8·10^17 (arXiv:2612.39589; local copy `papers/riemann_zeta_champions/`). The list is RH-conditional — on RH, |Z(t)| has a unique local maximum between consecutive zeros (their Lemma B.10), which is what lets them certify completeness with interval arithmetic + Turing's method.
+
+The station reproduces the detection methodology at accessible heights:
+
+```bash
+cargo run --release --bin shor-grover-exploration -- --station riemann  # ZETA CHAMPIONS section
+cargo test --lib riemann::zeta_champions                                # 8 structural tests
+```
+
+Scan of t ∈ [50, 1000] (step 0.01, 95k samples via the station's Riemann–Siegel machinery): **639 local maxima, 13 champions** vs an i.i.d.-peaks null expectation H_639 = 7.04 — the ~85% excess is the growing |ζ| envelope manufacturing records, directionally the paper's "champions are more numerous than independent-peak models predict". All 13 gym champions fall within 30° of phase 0 — the paper's "nearly real and positive at champions" observation holds at small t. Largest champion |ζ| = 9.4060 at t = 897.84, cross-validated via the eta-function identity (4-decimal agreement). Detector sanity: 639 maxima ≈ N(1000) − N(50) ≈ 638 zeros — one inter-zero peak each, as Lemma B.10 predicts. Protocol + limits: `docs/riemann/zeta-champions.md`.
+
+Scope honesty: grid-based and resolution-limited (not certified like the paper's list), small-t only — a methodology reproduction, not a completeness claim. The i.i.d.-peaks null is the gym's own baseline, not the paper's Gaussian-peaks model or the Farmer–Gonek–Hughes conjecture.
+
 ## Running This Station
 
 ```bash
@@ -50,3 +65,5 @@ cargo test -- riemann          # tests for zeta computation and zero verificatio
 - [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) — community-maintained Lean formalization of Alpöge's RH + GRH proof (the summit our computations point toward)
 - [anthropics/formal-math/zeta23](https://github.com/anthropics/formal-math/tree/main/zeta23) — Alpöge–Furman result: >⅔ of zeta zeros are simple and on the critical line (Lean formalized)
 - [openai/math](https://github.com/openai/math) — 730 formal math manuscripts, 375 families (~42% with Lean proofs); includes RH-related work
+- [Champions of the Riemann zeta function](https://arxiv.org/abs/2612.39589) (Conrey–Farmer–Hiary–Looi–Pearce-Crump–Rubinstein–Stahura–Stahura, Dec 2026) — RH-conditional complete list of record-setting |ζ(½+it)| maxima below 2^59: 237 champions, largest ≈ 1423.45. Vendored in `papers/riemann_zeta_champions/` with attribution note; the station's zeta_champions experiment reproduces its detection methodology at small t
+- [The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alpöge and OpenAI](https://arxiv.org/abs/2612.39031) (Eto, Dec 2026) — meta-analysis of the announced extended-RH proofs; sum law ≙ Strassen spectral structure; product inequality behind abc / elliptic-curve-RH / BSD / Beal. Vendored in `papers/arithmetic_tensor_geometry/`; referenced from the station display beside the post-RH-proof anchor section

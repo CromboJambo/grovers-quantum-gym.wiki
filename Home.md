@@ -7,7 +7,7 @@ Classical simulations of quantum algorithms and mathematical structures. Think G
 ```bash
 cargo build --release
 cargo run --release            # full session through every station
-cargo test                    # 604 tests — all green
+cargo test                    # 615 tests — all green
 cargo run --example rh_report  # Riemann Hypothesis verification report
 ```
 
@@ -20,7 +20,7 @@ Requires Rust 1.80+. Lean 4 formalizations are in `lean/` (separate build via `l
 | [Grover Search](Station-Grover) | Unstructured search in O(√N) | Amplitude amplification |
 | [Shor Factoring](Station-Shor) | Integer factorization via period-finding | Quantum Fourier Transform |
 | [Positional Tracing](Station-Positional-Tracing) | KV cache positional compression | Bounded-error quantization |
-| [Riemann Hypothesis](Station-RH) | Zeta function on the critical strip | Euler-Maclaurin summation |
+| [Riemann Hypothesis](Station-RH) | Zeta on the critical strip: zero verification, GUE spacing statistics, zeta champions — record-setting \|ζ(½+it)\| maxima vs i.i.d.-peaks null | Euler-Maclaurin + Riemann–Siegel |
 | [Einstein Relativity](Station-Relativity) | Time dilation, proper time, Doppler shift, twin paradox | Spacetime is not absolute |
 | [Rovelli: Relational QM](Station-Rovelli) | Properties as interactions; quantum Zeno; double-slit disturbance | No observer-independent state |
 | [Schanuel's Conjecture](Station-Schanuel) | Algebraic independence of e, π, log π, e^π, π^e; four exponentials; Tarski decidability | trdeg ≥ rk — OpenAI Family 382 |
